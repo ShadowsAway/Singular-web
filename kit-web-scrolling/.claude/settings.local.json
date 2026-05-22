@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sL \"https://cafecomercialmadrid.com\" -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\)\" -o /tmp/cafecomercial.html)",
+      "Read(//tmp/**)",
+      "Read(//private/tmp/**)",
+      "WebFetch(domain:www.bloomcoffeevilanova.es)",
+      "PowerShell($response = Invoke-WebRequest -Uri \"https://www.bloomcoffeevilanova.es/\" -UseBasicParsing; $html = $response.Content; $matches = [regex]::Matches\\($html, '\\(https?://[^\\\\s\"''<>]+\\\\.\\(jpg|jpeg|png|webp|gif|avif\\)\\)'\\); $matches | ForEach-Object { $_.Value } | Select-Object -Unique)",
+      "PowerShell(Start-Process \"c:\\\\Users\\\\Nil\\\\Desktop\\\\10 SKILLS ADRI Y JUANPE\\\\10 SKILLS ADRI Y JUANPE\\\\kit-web-scrolling\\\\index.html\")",
+      "PowerShell($response = Invoke-WebRequest -Uri \"https://www.bloomcoffeevilanova.es/carta\" -UseBasicParsing; $html = $response.Content; $matches = [regex]::Matches\\($html, '\\(https?://[^\\\\s\"''<>]+\\\\.\\(jpg|jpeg|png|webp|gif|avif\\)\\)'\\); $matches | ForEach-Object { $_.Value } | Select-Object -Unique)",
+      "PowerShell(Start-Process \"c:\\\\Users\\\\Nil\\\\Desktop\\\\10 SKILLS ADRI Y JUANPE\\\\10 SKILLS ADRI Y JUANPE\\\\kit-web-scrolling\\\\carta.html\")",
+      "PowerShell(Get-ChildItem \"$env:USERPROFILE\\\\Downloads\" | Where-Object { $_.Extension -match '\\\\.\\(mp4|mov|avi|webm|mkv\\)' } | Sort-Object LastWriteTime -Descending | Select-Object -First 3 | Select-Object Name, @{N='MB';E={[Math]::Round\\($_.Length/1MB,1\\)}}, LastWriteTime)"
+    ]
+  }
+}

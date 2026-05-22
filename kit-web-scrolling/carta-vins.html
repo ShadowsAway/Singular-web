@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta de Vins · La Singular · Vilanova i la Geltrú</title>
+  <meta name="description" content="Carta de vins de La Singular. Prop de 100 referències seleccionades per la sommelier Sílvia. Negres, blancs, espumosos i exclusius fora de carta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive-dark: #1A2410;
+      --olive: #2C3B1C;
+      --olive-mid: #4A5E32;
+      --olive-light: #7A9055;
+      --cream: #F5F2EA;
+      --warm-white: #FDFBF7;
+      --gold: #C4A87A;
+      --gold-bright: #D9C09A;
+      --gold-dim: rgba(196,168,122,0.2);
+      --text-dark: #1A1A14;
+      --text-mid: #5A5A4E;
+      --text-muted: #9A9A8A;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--text-dark);
+      background: var(--warm-white);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--olive-mid); }
+
+    /* ── NAV ── */
+    nav.main-nav {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      padding:18px 56px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(22,32,14,0.97); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(196,168,122,0.18);
+    }
+    .nav-logo { height:42px; filter:brightness(0) invert(1) drop-shadow(0 1px 5px rgba(255,255,255,0.12)); opacity:1; }
+    .nav-links { display:flex; align-items:center; gap:34px; list-style:none; }
+    .nav-links a {
+      color:rgba(255,255,255,0.68); text-decoration:none; font-size:11px;
+      letter-spacing:0.18em; text-transform:uppercase; font-weight:400;
+      transition:color 0.3s; position:relative;
+    }
+    .nav-links a::after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.35s; }
+    .nav-links a:hover { color:var(--gold-bright); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-active { color:var(--gold) !important; }
+    .nav-active::after { width:100% !important; }
+    .nav-back { color:rgba(255,255,255,0.4) !important; font-size:10px !important; }
+    .nav-back::before { content:'← '; }
+    .nav-reserva { background:transparent !important; border:1px solid var(--gold) !important; color:var(--gold) !important; padding:9px 22px; letter-spacing:0.2em !important; transition:background 0.3s, color 0.3s !important; }
+    .nav-reserva::after { display:none !important; }
+    .nav-reserva:hover { background:var(--gold) !important; color:var(--olive-dark) !important; }
+    .hamburger { display:none; flex-direction:column; gap:6px; cursor:pointer; }
+    .hamburger span { display:block; width:22px; height:1px; background:white; }
+
+    /* ── HERO ── */
+    #hero {
+      height: 55vh;
+      min-height: 400px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, #3A2A18 0%, #1A1408 50%, #0E0C06 100%);
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .hero-logo {
+      height: 56px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+      margin-bottom: 28px;
+      animation: fadeDown 1s ease 0.1s both;
+    }
+
+    .hero-rule {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 24px;
+      animation: fadeIn 0.8s ease 0.4s both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(36px, 6vw, 68px);
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    .hero-subtitle {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      animation: fadeUp 1s ease 0.5s both;
+    }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    /* ── SOMMELIER INTRO ── */
+    .sommelier-banner {
+      background: var(--olive-dark);
+      padding: 56px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .sommelier-quote {
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .sommelier-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(20px, 3vw, 28px);
+      color: rgba(255,255,255,0.78);
+      line-height: 1.5;
+    }
+
+    .sommelier-credit {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 16px;
+      display: block;
+    }
+
+    /* ── TYPE TABS ── */
+    .type-nav {
+      background: var(--cream);
+      padding: 24px 56px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(26,36,16,0.08);
+      position: sticky;
+      top: 79px;
+      z-index: 100;
+    }
+
+    .type-tab {
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 20px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border-color 0.3s;
+      white-space: nowrap;
+      flex: 1;
+      text-align: center;
+    }
+
+    .type-tab:hover {
+      color: var(--olive-mid);
+      border-bottom-color: var(--gold-dim);
+    }
+    .type-tab.type-active {
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── WINE LAYOUT ── */
+    .wines-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 40px 120px;
+    }
+
+    .wine-section-gap { padding-top: 72px; }
+
+    .region-header {
+      margin-bottom: 28px;
+    }
+
+    .region-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--olive-light);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .region-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(26px, 3.5vw, 40px);
+      color: var(--olive-dark);
+      line-height: 1.1;
+    }
+
+    .region-title em { font-style: italic; color: var(--olive-mid); }
+
+    .region-rule {
+      width: 36px; height: 1px;
+      background: var(--gold);
+      margin-top: 14px;
+    }
+
+    /* ── WINE ITEMS ── */
+    .wine-list { border-top: 1px solid rgba(26,36,16,0.08); }
+
+    .wine-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(26,36,16,0.06);
+      gap: 24px;
+      transition: background 0.2s;
+    }
+
+    .wine-item:hover { background: rgba(74,94,50,0.03); }
+
+    .wine-info { flex: 1; min-width: 0; }
+
+    .wine-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--text-dark);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .wine-detail {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .wine-prices {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .wine-price-copa {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--olive-mid);
+      white-space: nowrap;
+    }
+
+    .wine-price-label {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .wine-price-ampolla {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ── SUBSECTION (blanc within dark section etc) ── */
+    .subsection-label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 40px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .subsection-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    /* ── ESPUMOSOS (dark section) ── */
+    #espumosos {
+      background: var(--olive-dark);
+      padding: 80px 40px;
+    }
+
+    .espumosos-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    #espumosos .region-eyebrow { color: var(--gold); }
+    #espumosos .region-title { color: rgba(255,255,255,0.9); }
+    #espumosos .region-title em { color: rgba(196,168,122,0.85); }
+    #espumosos .wine-list { border-top: 1px solid rgba(255,255,255,0.08); }
+    #espumosos .wine-item { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    #espumosos .wine-item:hover { background: rgba(255,255,255,0.03); }
+    #espumosos .wine-name { color: rgba(255,255,255,0.88); }
+    #espumosos .wine-detail { color: rgba(255,255,255,0.38); }
+    #espumosos .wine-price-copa { color: var(--gold); }
+    #espumosos .wine-price-ampolla { color: rgba(196,168,122,0.55); }
+    #espumosos .wine-price-label { color: rgba(255,255,255,0.25); }
+    #espumosos .subsection-label { color: var(--gold); }
+    #espumosos .subsection-label::after { background: rgba(196,168,122,0.2); }
+
+    /* ── SECTION DIVIDER ── */
+    .section-divider {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 64px;
+    }
+
+    .divider-line { flex: 1; height: 1px; background: rgba(26,36,16,0.08); }
+    .divider-diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* ── MAGNUM badge ── */
+    .magnum-badge {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+      background: var(--gold);
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+    }
+
+    .dark-badge {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+      background: var(--gold);
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+    }
+
+    /* ── NOTE ── */
+    .wine-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(26,36,16,0.06);
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0B1207;
+      padding: 30px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(196,168,122,0.1);
+    }
+
+    .footer-logo {
+      height: 28px;
+      filter: brightness(0) invert(1);
+      opacity: 0.4;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-nav a {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .stagger.visible > *:nth-child(1)  { opacity:1; transform:none; transition-delay:0s; }
+    .stagger.visible > *:nth-child(2)  { opacity:1; transform:none; transition-delay:0.05s; }
+    .stagger.visible > *:nth-child(3)  { opacity:1; transform:none; transition-delay:0.10s; }
+    .stagger.visible > *:nth-child(4)  { opacity:1; transform:none; transition-delay:0.15s; }
+    .stagger.visible > *:nth-child(5)  { opacity:1; transform:none; transition-delay:0.20s; }
+    .stagger.visible > *:nth-child(6)  { opacity:1; transform:none; transition-delay:0.25s; }
+    .stagger.visible > *:nth-child(7)  { opacity:1; transform:none; transition-delay:0.30s; }
+    .stagger.visible > *:nth-child(8)  { opacity:1; transform:none; transition-delay:0.35s; }
+    .stagger.visible > *:nth-child(9)  { opacity:1; transform:none; transition-delay:0.40s; }
+    .stagger.visible > *:nth-child(10) { opacity:1; transform:none; transition-delay:0.45s; }
+    .stagger.visible > *:nth-child(11) { opacity:1; transform:none; transition-delay:0.50s; }
+    .stagger.visible > *:nth-child(12) { opacity:1; transform:none; transition-delay:0.55s; }
+    .stagger.visible > *:nth-child(13) { opacity:1; transform:none; transition-delay:0.60s; }
+    .stagger.visible > *:nth-child(14) { opacity:1; transform:none; transition-delay:0.65s; }
+    .stagger.visible > *:nth-child(15) { opacity:1; transform:none; transition-delay:0.70s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav.main-nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .wines-wrapper { padding: 0 20px 80px; }
+      #espumosos { padding: 60px 20px; }
+      .sommelier-banner { padding: 40px 24px; }
+      .type-nav { padding: 16px 20px; top: 60px; }
+      .section-divider { padding: 0 20px; padding-top: 48px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px; }
+      .footer-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <a href="web-la-singular.html">
+      <img src="assets/logo3.png" alt="La Singular" class="nav-logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="web-la-singular.html" class="nav-back">Inici</a></li>
+      <li><a href="carta-menjar.html">La Carta</a></li>
+      <li><a href="carta-vins.html" class="nav-active">Carta de Vins</a></li>
+      <li><a href="web-la-singular.html#contacte" class="nav-reserva">Reserva</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+      <div class="hero-rule"></div>
+      <h1 class="hero-title">Carta de Vins</h1>
+      <p class="hero-subtitle">Selecció de la Sommelier Sílvia &nbsp;·&nbsp; ~100 referències</p>
+    </div>
+  </section>
+
+  <!-- SOMMELIER BANNER -->
+  <div class="sommelier-banner">
+    <div class="sommelier-quote">
+      <p>"Una selecció construïda amb passió i rigor: des de les vinyes més properes fins als cellers més singulars de la península, amb etiquetes exclusives que no trobaràs en cap altre lloc."</p>
+      <span class="sommelier-credit">Sílvia · Sommelier de La Singular</span>
+    </div>
+  </div>
+
+  <!-- TYPE NAV -->
+  <nav class="type-nav" aria-label="Tipus de vi">
+    <a href="#negres-locals" class="type-tab">Locals</a>
+    <a href="#montsant" class="type-tab">Montsant</a>
+    <a href="#priorat" class="type-tab">Priorat</a>
+    <a href="#rioja" class="type-tab">Rioja</a>
+    <a href="#ribera" class="type-tab">Ribera del Duero</a>
+    <a href="#altres-negres" class="type-tab">Altres Negres</a>
+    <a href="#blancs" class="type-tab">Blancs</a>
+    <a href="#espumosos" class="type-tab">Espumosos</a>
+  </nav>
+
+  <!-- WINES -->
+  <div class="wines-wrapper">
+
+    <!-- NEGRES LOCALS -->
+    <div class="wine-section-gap" id="negres-locals">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Garraf &amp; Penedès</span>
+        <h2 class="region-title">Negres <em>Locals</em></h2>
+        <div class="region-rule"></div>
+      </div>
+
+      <div class="subsection-label reveal">Negre · Del Massís del Garraf</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Viladellops</span>
+            <span class="wine-detail">Finca Viladellops · Garnatxa / Syrah</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">18,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Turó de les Abelles</span>
+            <span class="wine-detail">Finca Viladellops · Garnatxa</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">8,90€</span>
+            <span class="wine-price-ampolla">39,90€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Bonesvalls</span>
+            <span class="wine-detail">Bodega Valldolina · Cabernet Sauvignon</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">19,70€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Turó de les Llebres</span>
+            <span class="wine-detail">Vins de la Foresta · Sumoll / Garnatxa / Marcelan / Syrah</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">19,40€</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">Blanc · Del Massís del Garraf</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Viladellops</span>
+            <span class="wine-detail">Finca Viladellops · Xarel·lo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">18,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Saserra</span>
+            <span class="wine-detail">Vega de Riber · Malvasía de Sitges</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">22,40€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Foresta</span>
+            <span class="wine-detail">Vins de la Foresta · Xarel·lo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">28,70€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Llegat Llopís</span>
+            <span class="wine-detail">Celler Hospital de Sitges · Malvasía de Sitges</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">28,70€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end wines-wrapper -->
+
+  <!-- DIVIDER -->
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="wines-wrapper">
+
+    <!-- DO MONTSANT -->
+    <div class="wine-section-gap" id="montsant">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Terra Alta i Priorat</span>
+        <h2 class="region-title">D.O. <em>Montsant</em></h2>
+        <div class="region-rule"></div>
+      </div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Furvus</span>
+            <span class="wine-detail">Vinyes Domènec · Garnatxa Peluda / Merlot</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">29,70€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">La Florens</span>
+            <span class="wine-detail">Josep Grau · Garnatxa Negre</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Magnum</span>
+            <span class="wine-price-copa">33,00€</span>
+            <span class="wine-price-ampolla">68,00€ magnum</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Vespres Vinyes Velles</span>
+            <span class="wine-detail">Josep Grau · Carinyena / Garnatxa</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Magnum</span>
+            <span class="wine-price-copa">21,90€</span>
+            <span class="wine-price-ampolla">44,00€ magnum</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Dido la Universal</span>
+            <span class="wine-detail">Venus · Garnatxa / Syrah / Carinyena / C.S. / Merlot</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">28,50€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Volador</span>
+            <span class="wine-detail">Josep Grau · Garnatxa / Carinyena</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla / Magnum</span>
+            <span class="wine-price-copa">4,20€</span>
+            <span class="wine-price-ampolla">18,90€ · 38,00€ magnum</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Planella</span>
+            <span class="wine-detail">Joan d'Anguera · Garnatxa / Carinyena</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">29,00€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Finca L'Argata</span>
+            <span class="wine-detail">Joan d'Anguera · Syrah / Garnatxa / C.S. / Carinyena</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">41,50€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Granit</span>
+            <span class="wine-detail">Josep Grau · Garnatxa Blanca</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">31,20€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Vespres Blanc</span>
+            <span class="wine-detail">Josep Grau · Garnatxa Blanca</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Magnum</span>
+            <span class="wine-price-copa">21,90€</span>
+            <span class="wine-price-ampolla">43,00€ magnum</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DO PRIORAT -->
+    <div class="wine-section-gap" id="priorat">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Llicorella i garnatxa vella</span>
+        <h2 class="region-title">D.O.Q. <em>Priorat</em></h2>
+        <div class="region-rule"></div>
+      </div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Pedrabona</span>
+            <span class="wine-detail">Josep Grau · Carinyena / Garnatxa</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">34,00€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Martinet Bru</span>
+            <span class="wine-detail">Mas Martinet · Garnatxa / Syrah</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">30,70€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Camins del Priorat</span>
+            <span class="wine-detail">Álvaro Palacios · Carinyena / Syrah / C.S. / Merlot</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">29,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Nita</span>
+            <span class="wine-detail">Meritxell Pallejà · Garnatxa / Samsó / C.S. / Syrah</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">21,00€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end wines-wrapper -->
+
+  <!-- DIVIDER -->
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="wines-wrapper">
+
+    <!-- DO RIOJA -->
+    <div class="wine-section-gap" id="rioja">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Tempranillo clàssic</span>
+        <h2 class="region-title">D.O. <em>Rioja</em></h2>
+        <div class="region-rule"></div>
+      </div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">El Andén Muga</span>
+            <span class="wine-detail">Bodegas Muga · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">4,30€</span>
+            <span class="wine-price-ampolla">19,10€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Muga Crianza</span>
+            <span class="wine-detail">Bodegas Muga · Tempranillo / Mazuelo / Graciano</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Magnum</span>
+            <span class="wine-price-copa">28,30€</span>
+            <span class="wine-price-ampolla">57,20€ magnum</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Muga Reserva Especial</span>
+            <span class="wine-detail">Bodegas Muga · Tempranillo / Garnatxa / Mazuelo / Graciano</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">11,15€</span>
+            <span class="wine-price-ampolla">45,50€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Contino Reserva</span>
+            <span class="wine-detail">Viñedos Contino · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">9,30€</span>
+            <span class="wine-price-ampolla">41,50€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Biga Luberri</span>
+            <span class="wine-detail">Luberri Família Monje · Tempranillo / Viura</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">19,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Cepas Viejas Luberri</span>
+            <span class="wine-detail">Luberri Família Monje · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Ampolla</span>
+            <span class="wine-price-copa">46,00€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DO RIBERA DEL DUERO -->
+    <div class="wine-section-gap" id="ribera">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Tinto Fino al seu millor</span>
+        <h2 class="region-title">D.O. <em>Ribera del Duero</em></h2>
+        <div class="region-rule"></div>
+      </div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Bela C.V.N.E.</span>
+            <span class="wine-detail">C.V.N.E. · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">3,65€</span>
+            <span class="wine-price-ampolla">16,40€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Emilio Moro Resalso</span>
+            <span class="wine-detail">Bodega Emilio Moro · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">19,80€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Hito</span>
+            <span class="wine-detail">Bodegas Cepa 21 · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">19,70€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Venta las Vacas</span>
+            <span class="wine-detail">Uvas Felices · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">27,20€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Vizcarra Crianza</span>
+            <span class="wine-detail">Bodegas Vizcarra · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">24,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Cepa 21</span>
+            <span class="wine-detail">Bodegas Cepa 21 · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">28,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Pago de los Capellanes Crianza</span>
+            <span class="wine-detail">Bodega Pago Capellanes · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">34,20€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Viña Pedrosa Reserva</span>
+            <span class="wine-detail">Bodega Viña Pedrosa · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">42,50€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Malleolus</span>
+            <span class="wine-detail">Bodega Emilio Moro · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">44,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Malabrigo</span>
+            <span class="wine-detail">Bodegas Cepa 21 · Tinto Fino</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">44,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Aalto</span>
+            <span class="wine-detail">Aalto Bodegas y Viñedos · Tempranillo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">46,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Torralvo</span>
+            <span class="wine-detail">Bodega Vizcarra · Tinto Fino</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">46,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Pago de Carraovejas</span>
+            <span class="wine-detail">Bodega Pago de Carraovejas · Tinto Fino / Cabernet / Merlot</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">44,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">PSI</span>
+            <span class="wine-detail">Dominio de Pingus · Tinto Fino / Garnatxa</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">13,50€</span>
+            <span class="wine-price-ampolla">58,90€ ampolla</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALTRES NEGRES -->
+    <div class="wine-section-gap" id="altres-negres">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Bierzo, Toro, Castella</span>
+        <h2 class="region-title">Altres <em>Negres</em></h2>
+        <div class="region-rule"></div>
+      </div>
+
+      <div class="subsection-label reveal">D.O. Bierzo · Mencía</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Pétalos del Bierzo</span>
+            <span class="wine-detail">Álvaro Palacios · Mencía</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">28,70€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Quite</span>
+            <span class="wine-detail">Verónica Ortega · Mencía</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">25,90€</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">D.O. Toro · D.O. Castella y León</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Almírez</span>
+            <span class="wine-detail">Teso la Monja · Tempranillo / Tinta de Toro</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">7,30€</span>
+            <span class="wine-price-ampolla">32,50€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Mauro</span>
+            <span class="wine-detail">Bodegas Mauro · Syrah</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">9,70€</span>
+            <span class="wine-price-ampolla">43,50€ ampolla</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">D.O. Costers del Segre</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Cérvoles Garnatxa</span>
+            <span class="wine-detail">Bodegas Cérvoles · Carinyena / Garnatxa</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">8,20€</span>
+            <span class="wine-price-ampolla">36,90€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Tros del Tossal</span>
+            <span class="wine-detail">Bodegas Cérvoles · Syrah</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Ampolla</span>
+            <span class="wine-price-copa">68,00€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end wines-wrapper -->
+
+  <!-- DIVIDER -->
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="wines-wrapper">
+
+    <!-- BLANCS -->
+    <div class="wine-section-gap" id="blancs">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Xarel·lo, Albariño, Verdejo i molt més</span>
+        <h2 class="region-title">Vins <em>Blancs</em></h2>
+        <div class="region-rule"></div>
+      </div>
+
+      <div class="subsection-label reveal">D.O. Penedès</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">La Descarada</span>
+            <span class="wine-detail">Aribau · Gewürztraminer / Muscat / Sauvignon Blanc</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">4,40€</span>
+            <span class="wine-price-ampolla">19,90€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Terraprima</span>
+            <span class="wine-detail">Can Ràfols del Caus · Xarel·lo / Riesling</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">21,00€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Jean León 3055</span>
+            <span class="wine-detail">Bodega Jean León · Chardonnay</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">21,70€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">La Fita</span>
+            <span class="wine-detail">Bodega La Fita · Macabeu / Malvasía de Sitges</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">27,50€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Vinya Gigi</span>
+            <span class="wine-detail">Jean León · Chardonnay</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">32,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Petrea</span>
+            <span class="wine-detail">Mas Comtal · Chardonnay</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">37,90€</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">D.O. Rueda · D.O. Alella · D.O. Terra Alta</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Fenomenal</span>
+            <span class="wine-detail">Uvas Felices · Macabeu / Verdejo · D.O. Rueda</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">3,80€</span>
+            <span class="wine-price-ampolla">19,20€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Martivilli</span>
+            <span class="wine-detail">Bodega Martivilli · Verdejo · D.O. Rueda</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">18,20€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Saltimbanqui</span>
+            <span class="wine-detail">Aribau · Verdejo · D.O. Rueda</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">19,20€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Can Mantons</span>
+            <span class="wine-detail">Bodega Can Mantons · Pansa Blanca · D.O. Alella</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">21,00€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Massaluca</span>
+            <span class="wine-detail">Vins de Relat · Macabeu / Garnatxa Blanca · D.O. Terra Alta</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">16,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Els Costums</span>
+            <span class="wine-detail">Les Vinyes del Convent · Garnatxa Blanca · D.O. Terra Alta</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">21,00€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Belondrade y Lurton</span>
+            <span class="wine-detail">Bodega Belondrade · Verdejo · D.O. Rueda</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">12,00€</span>
+            <span class="wine-price-ampolla">54,00€ ampolla</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">Galícia · Ribeira Sacra · Rías Baixas · Ribeiro</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Pagos de Galir</span>
+            <span class="wine-detail">Virxe de Galir · Godello · D.O. Bierzo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">19,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">La Pola</span>
+            <span class="wine-detail">Bodega do Bibei · Doña Blanca / Godello · D.O. Ribeira Sacra</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">34,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">La Rebeldía</span>
+            <span class="wine-detail">Emilio Moro · Godello · D.O. Bierzo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">34,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Pazo de Señorans Colección</span>
+            <span class="wine-detail">Pazo de Señorans · Albariño · D.O. Rías Baixas</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">29,80€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Viña Mein</span>
+            <span class="wine-detail">Viña Mein Emilio Rojo · D.O. Ribeiro</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">25,90€</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">D.O. Costers del Segre · Altres</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Cérvoles Blanc</span>
+            <span class="wine-detail">Bodega Cérvoles · Chardonnay / Macabeu · D.O. Costers del Segre</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">8,20€</span>
+            <span class="wine-price-ampolla">36,90€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Ekam</span>
+            <span class="wine-detail">Castell d'Encús · Riesling / Albariño · D.O. Costers del Segre</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">35,50€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Ossian</span>
+            <span class="wine-detail">Ossian Vides y Vinos · Verdejo · D.O. Castella y León</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">8,40€</span>
+            <span class="wine-price-ampolla">44,20€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Convent des Jacobins</span>
+            <span class="wine-detail">Louis Jadot · Chardonnay · Borgonya</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">7,30€</span>
+            <span class="wine-price-ampolla">32,50€ ampolla</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="wine-note reveal">Els vins estan subjectes a disponibilitat. La Sílvia pot orientar-te sobre maridatges i recomanar-te etiquetes exclusives fora de carta.</p>
+    </div>
+
+  </div><!-- end wines-wrapper -->
+
+  <!-- ESPUMOSOS (dark section) -->
+  <section id="espumosos">
+    <div class="espumosos-inner">
+      <div class="region-header reveal">
+        <span class="region-eyebrow">Cava, Rosat &amp; Champagne</span>
+        <h2 class="region-title">Vins <em>Espumosos</em></h2>
+        <div class="region-rule" style="background:var(--gold);"></div>
+      </div>
+
+      <div class="subsection-label reveal">Cava</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Llopart Integral</span>
+            <span class="wine-detail">Cavas Llopart · Parellada / Chardonnay / Xarel·lo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">4,20€</span>
+            <span class="wine-price-ampolla">24,50€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Agustí Torelló i Mata Brut Nature</span>
+            <span class="wine-detail">Macabeu / Parellada / Xarel·lo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">4,00€</span>
+            <span class="wine-price-ampolla">22,90€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Escofet Rosell Reserva Brut Nature</span>
+            <span class="wine-detail">Macabeu / Xarel·lo / Parellada / Chardonnay / Pinot Noir</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">4,10€</span>
+            <span class="wine-price-ampolla">18,50€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">De la Finca Raventós i Blanc</span>
+            <span class="wine-detail">Raventós i Blanc · Macabeu / Parellada / Xarel·lo</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Ampolla</span>
+            <span class="wine-price-copa">32,50€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Barrica</span>
+            <span class="wine-detail">Agustí Torelló i Mata · Macabeu</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Ampolla</span>
+            <span class="wine-price-copa">33,50€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Rimarts Reserva Especial</span>
+            <span class="wine-detail">Cavas Rimarts · Chardonnay</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Ampolla</span>
+            <span class="wine-price-copa">31,20€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">III Lustros</span>
+            <span class="wine-detail">Bodegas Gramona · Xarel·lo / Macabeu</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Ampolla</span>
+            <span class="wine-price-copa">42,90€</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Textures de Pedra</span>
+            <span class="wine-detail">Raventós i Blanc · Xarel·lo Vermell / Bastard Negre / Sumoll</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">39,50€</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">Cava Rosat</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Llopart Brut Rosat</span>
+            <span class="wine-detail">Cavas Llopart · Monastrell / Garnatxa / Pinot Noir</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa / Ampolla</span>
+            <span class="wine-price-copa">4,40€</span>
+            <span class="wine-price-ampolla">25,90€ ampolla</span>
+          </div>
+        </div>
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">De Nit</span>
+            <span class="wine-detail">Raventós i Blanc · Macabeu / Parellada / Xarel·lo / Monastrell</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Copa</span>
+            <span class="wine-price-copa">29,50€</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-label reveal">Champagne</div>
+      <div class="wine-list stagger">
+        <div class="wine-item">
+          <div class="wine-info">
+            <span class="wine-name">Billecart-Salmon Brut Réserve <span class="dark-badge">Champagne</span></span>
+            <span class="wine-detail">Billecart-Salmon · Pinot Meunier / Chardonnay / Pinot Noir</span>
+          </div>
+          <div class="wine-prices">
+            <span class="wine-price-label">Ampolla</span>
+            <span class="wine-price-copa">68,90€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="assets/logo3.png" alt="La Singular" class="footer-logo">
+    <p class="footer-copy">© 2026 La Singular · Cuina de Barra · Vilanova i la Geltrú</p>
+    <nav class="footer-nav">
+      <a href="web-la-singular.html">Inici</a>
+      <a href="carta-menjar.html">La Carta</a>
+      <a href="web-la-singular.html#contacte">Contacte</a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', () => {
+      const nl = document.querySelector('.nav-links');
+      nl.style.display = nl.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    const revealEls = document.querySelectorAll('.reveal, .stagger');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => obs.observe(el));
+
+    // Scroll-spy: highlight active wine type tab
+    (function() {
+      const tabs = document.querySelectorAll('.type-tab');
+      const sections = Array.from(tabs).map(t => document.querySelector(t.getAttribute('href'))).filter(Boolean);
+      const OFFSET = 140;
+      function updateActive() {
+        let current = sections[0];
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= OFFSET) current = sec;
+        }
+        tabs.forEach(t => t.classList.toggle('type-active', t.getAttribute('href') === '#' + current.id));
+      }
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Carta · La Singular · Vilanova i la Geltrú</title>
+  <meta name="description" content="Carta de cuina de La Singular. Tapes, graella de llenya, arrossos, postres i còctels.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive-dark: #1A2410;
+      --olive: #2C3B1C;
+      --olive-mid: #4A5E32;
+      --olive-light: #7A9055;
+      --cream: #F5F2EA;
+      --warm-white: #FDFBF7;
+      --gold: #C4A87A;
+      --gold-bright: #D9C09A;
+      --text-dark: #1A1A14;
+      --text-mid: #5A5A4E;
+      --text-muted: #9A9A8A;
+      --gold-dim: rgba(196,168,122,0.2);
+      --alg-color: #5A7040;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',sans-serif; font-weight:300; color:var(--text-dark); background:var(--warm-white); overflow-x:hidden; }
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background:var(--cream); }
+    ::-webkit-scrollbar-thumb { background:var(--olive-mid); }
+
+    /* ── NAV ── */
+    nav.main-nav {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      padding:18px 56px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(22,32,14,0.97); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(196,168,122,0.18);
+    }
+    .nav-logo { height:42px; filter:brightness(0) invert(1) drop-shadow(0 1px 5px rgba(255,255,255,0.12)); opacity:1; }
+    .nav-links { display:flex; align-items:center; gap:34px; list-style:none; }
+    .nav-links a {
+      color:rgba(255,255,255,0.68); text-decoration:none; font-size:11px;
+      letter-spacing:0.18em; text-transform:uppercase; font-weight:400;
+      transition:color 0.3s; position:relative;
+    }
+    .nav-links a::after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.35s; }
+    .nav-links a:hover { color:var(--gold-bright); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-active { color:var(--gold) !important; }
+    .nav-active::after { width:100% !important; }
+    .nav-back { color:rgba(255,255,255,0.4) !important; font-size:10px !important; }
+    .nav-back::before { content:'← '; }
+    .nav-reserva { background:transparent !important; border:1px solid var(--gold) !important; color:var(--gold) !important; padding:9px 22px; letter-spacing:0.2em !important; transition:background 0.3s, color 0.3s !important; }
+    .nav-reserva::after { display:none !important; }
+    .nav-reserva:hover { background:var(--gold) !important; color:var(--olive-dark) !important; }
+    .hamburger { display:none; flex-direction:column; gap:6px; cursor:pointer; }
+    .hamburger span { display:block; width:22px; height:1px; background:white; }
+
+    /* ── HERO ── */
+    #hero {
+      height:58vh; min-height:420px; position:relative;
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden; padding-top:70px;
+    }
+    .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 25% 55%, #3D5428 0%, #1E2E12 48%, #0E1808 100%); }
+    .hero-grain { position:absolute; inset:0; opacity:0.03; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:200px; }
+    .hero-content { position:relative; z-index:2; text-align:center; padding:0 24px; }
+    .hero-logo { height:70px; width:auto; filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(255,255,255,0.12)); opacity:1; margin-bottom:28px; animation:fadeDown 1s ease 0.1s both; }
+    .hero-rule { width:60px; height:1px; background:linear-gradient(to right, transparent, var(--gold), transparent); margin:0 auto 22px; animation:fadeIn 0.8s ease 0.45s both; }
+    .hero-title { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(38px,6vw,68px); color:rgba(255,255,255,0.9); letter-spacing:0.06em; margin-bottom:12px; animation:fadeUp 1s ease 0.3s both; }
+    .hero-subtitle { font-size:11px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); animation:fadeUp 1s ease 0.55s both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    /* ── SECTION NAV ── */
+    .section-nav {
+      background: var(--cream);
+      padding: 24px 56px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(26,36,16,0.08);
+      position: sticky;
+      top: 79px;
+      z-index: 99;
+    }
+    .section-nav::-webkit-scrollbar { height:0; }
+    .sec-tab {
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 20px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border-color 0.3s;
+      white-space: nowrap;
+      flex: 1;
+      text-align: center;
+    }
+    .sec-tab:hover { color: var(--olive-mid); border-bottom-color: var(--gold-dim); }
+    .sec-tab.sec-active { border-bottom-color: var(--gold); }
+
+    /* ── MENU SECTIONS ── */
+    .menu-section { padding:80px 56px; }
+    .menu-section:nth-child(even) { background:var(--cream); }
+    .section-inner { max-width:1240px; margin:0 auto; }
+
+    .cat-header { margin-bottom:40px; }
+    .cat-eyebrow { font-size:10px; letter-spacing:0.32em; text-transform:uppercase; color:var(--olive-light); display:block; margin-bottom:10px; }
+    .cat-title { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(30px,4vw,48px); color:var(--olive-dark); line-height:1.1; }
+    .cat-title em { font-style:italic; color:var(--olive-mid); }
+    .cat-rule { width:40px; height:1px; background:var(--gold); margin-top:16px; }
+    .cat-desc { font-size:14px; color:var(--text-muted); line-height:1.7; margin-top:10px; max-width:500px; }
+
+    /* ── GRIDS ── */
+    .dish-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .dish-grid-2 { grid-template-columns:repeat(2,1fr); }
+    .dish-grid-4 { grid-template-columns:repeat(4,1fr); }
+
+    /* ── DISH CARD ── */
+    .dish-card {
+      background:var(--warm-white); border:1px solid rgba(26,36,16,0.07);
+      overflow:hidden; transition:transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s cubic-bezier(.22,1,.36,1);
+      display:flex; flex-direction:column;
+    }
+    .menu-section:nth-child(even) .dish-card { background:var(--warm-white); }
+    .dish-card:hover { transform:translateY(-5px); box-shadow:0 16px 48px rgba(26,36,16,0.1); }
+
+    .dish-photo-wrap { aspect-ratio:4/3; overflow:hidden; position:relative; flex-shrink:0; }
+    .dish-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.55s ease; }
+    .dish-card:hover .dish-img { transform:scale(1.06); }
+    .dish-no-photo {
+      width:100%; height:100%; background:var(--cream);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .dish-no-photo img { width:48px; height:auto; filter:brightness(0) saturate(0); opacity:0.1; }
+
+    .dish-info { padding:16px 18px 18px; flex:1; display:flex; flex-direction:column; }
+    .dish-name { font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:400; color:var(--text-dark); display:block; line-height:1.2; margin-bottom:4px; }
+    .dish-desc { font-size:12px; color:var(--text-muted); font-style:italic; display:block; line-height:1.5; flex:1; }
+    .dish-price { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--olive-mid); display:block; margin-top:10px; font-weight:400; }
+
+    /* ── ALLERGENS ── */
+    .allergens {
+      display:flex; flex-wrap:wrap; gap:6px;
+      margin-top:10px; padding-top:10px;
+      border-top:1px solid rgba(26,36,16,0.06);
+    }
+    .alg {
+      display:flex; flex-direction:column; align-items:center; gap:3px;
+      cursor:default; position:relative;
+    }
+    .alg svg {
+      width:22px; height:22px;
+      stroke:var(--alg-color); fill:none;
+      stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+    }
+    .alg .alg-label {
+      font-size:7px; letter-spacing:0.06em; text-transform:uppercase;
+      color:var(--alg-color); white-space:nowrap; font-weight:400;
+    }
+    .alg:hover svg { stroke:var(--olive-dark); }
+    .alg:hover .alg-label { color:var(--olive-dark); }
+
+    /* ── GRAELLA (dark) ── */
+    #graella { background:var(--olive-dark); padding:0; position:relative; overflow:hidden; }
+    .graella-hero { width:100%; height:320px; position:relative; overflow:hidden; }
+    .graella-hero-img { width:100%; height:100%; object-fit:cover; filter:brightness(0.5); }
+    .graella-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 20%, var(--olive-dark) 100%); }
+    .graella-hero-text { position:absolute; bottom:44px; left:56px; right:56px; max-width:1240px; margin:0 auto; }
+    .graella-content { padding:40px 56px 80px; max-width:1240px; margin:0 auto; }
+    #graella .cat-eyebrow { color:var(--gold); }
+    #graella .cat-title { color:rgba(255,255,255,0.9); }
+    #graella .cat-title em { color:rgba(196,168,122,0.85); }
+    #graella .cat-desc { color:rgba(255,255,255,0.4); }
+    .graella-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+    .graella-photo img { width:100%; aspect-ratio:3/4; object-fit:cover; border:1px solid rgba(196,168,122,0.14); }
+    .graella-list { display:flex; flex-direction:column; }
+    .graella-item {
+      display:flex; justify-content:space-between; align-items:baseline;
+      padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.06); gap:16px;
+    }
+    .graella-item:first-child { border-top:1px solid rgba(255,255,255,0.06); }
+    .graella-item:hover { background:rgba(255,255,255,0.02); }
+    .graella-item-left { flex:1; }
+    .graella-item-name { font-family:'Cormorant Garamond',serif; font-size:19px; color:rgba(255,255,255,0.88); display:block; margin-bottom:3px; }
+    .graella-item-desc { font-size:12px; color:rgba(255,255,255,0.32); font-style:italic; }
+    .graella-prices { text-align:right; flex-shrink:0; }
+    .graella-price-main { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--gold); display:block; }
+    .graella-price-half { font-size:13px; color:rgba(196,168,122,0.5); display:block; margin-top:2px; }
+    .graella-badge { display:inline-block; font-size:8px; letter-spacing:0.18em; text-transform:uppercase; color:var(--olive-dark); background:var(--gold); padding:2px 8px; margin-left:8px; vertical-align:middle; position:relative; top:-2px; }
+
+    /* ── CÒCTELS (dark) ── */
+    #coctels { background:var(--olive-dark); padding:80px 56px; }
+    .coctels-inner { max-width:1240px; margin:0 auto; }
+    #coctels .cat-eyebrow { color:var(--gold); }
+    #coctels .cat-title { color:rgba(255,255,255,0.9); }
+    #coctels .cat-title em { color:rgba(196,168,122,0.85); }
+    .coctels-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .coctel-card {
+      background:rgba(255,255,255,0.04); border:1px solid rgba(196,168,122,0.12);
+      overflow:hidden; transition:border-color 0.3s, background 0.3s;
+      display:flex; flex-direction:column;
+    }
+    .coctel-card:hover { border-color:rgba(196,168,122,0.35); background:rgba(255,255,255,0.06); }
+    .coctel-photo-wrap { aspect-ratio:4/3; overflow:hidden; flex-shrink:0; }
+    .coctel-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.55s; }
+    .coctel-card:hover .coctel-img { transform:scale(1.05); }
+    .coctel-no-photo { width:100%; height:100%; background:rgba(255,255,255,0.03); display:flex; align-items:center; justify-content:center; border-bottom:1px solid rgba(196,168,122,0.08); }
+    .coctel-no-photo img { width:40px; height:auto; filter:brightness(0) invert(1); opacity:0.1; }
+    .coctel-info { padding:14px 16px 18px; flex:1; display:flex; flex-direction:column; }
+    .coctel-name { font-family:'Cormorant Garamond',serif; font-size:18px; color:rgba(255,255,255,0.85); display:block; flex:1; }
+    .coctel-price { font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--gold); display:block; margin-top:10px; }
+    .coctel-allergens { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); }
+    .coctel-allergens .alg svg { stroke:rgba(196,168,122,0.7); }
+    .coctel-allergens .alg .alg-label { color:rgba(196,168,122,0.6); }
+
+    /* ── NOTES ── */
+    .menu-note { font-size:12px; color:var(--text-muted); font-style:italic; margin-top:32px; padding-top:18px; border-top:1px solid rgba(26,36,16,0.06); line-height:1.7; }
+
+    /* ── LEGEND ── */
+    .alg-legend {
+      max-width:1240px; margin:0 auto;
+      padding:48px 56px;
+      border-top:1px solid rgba(26,36,16,0.08);
+    }
+    .alg-legend-title { font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--text-muted); margin-bottom:20px; display:block; }
+    .alg-legend-grid { display:flex; flex-wrap:wrap; gap:20px 28px; }
+    .alg-legend-item { display:flex; align-items:center; gap:8px; }
+    .alg-legend-item svg { width:20px; height:20px; stroke:var(--olive-mid); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+    .alg-legend-item span { font-size:12px; color:var(--text-mid); }
+
+    /* ── FOOTER ── */
+    footer { background:#0B1207; padding:36px 56px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(196,168,122,0.12); }
+    .footer-logo { height:40px; filter:brightness(0) invert(1) drop-shadow(0 1px 5px rgba(255,255,255,0.1)); opacity:0.8; }
+    .footer-copy { font-size:11px; color:rgba(255,255,255,0.22); letter-spacing:0.06em; }
+    .footer-nav { display:flex; gap:24px; }
+    .footer-nav a { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.3); text-decoration:none; transition:color 0.3s; }
+    .footer-nav a:hover { color:var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.85s cubic-bezier(.22,1,.36,1), transform 0.85s cubic-bezier(.22,1,.36,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-left { opacity:0; transform:translateX(-32px); transition:opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+    .reveal-left.visible { opacity:1; transform:translateX(0); }
+    .stagger > * { opacity:0; transform:translateY(16px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .stagger.visible > *:nth-child(1)  { opacity:1; transform:none; transition-delay:0s; }
+    .stagger.visible > *:nth-child(2)  { opacity:1; transform:none; transition-delay:0.07s; }
+    .stagger.visible > *:nth-child(3)  { opacity:1; transform:none; transition-delay:0.14s; }
+    .stagger.visible > *:nth-child(4)  { opacity:1; transform:none; transition-delay:0.21s; }
+    .stagger.visible > *:nth-child(5)  { opacity:1; transform:none; transition-delay:0.28s; }
+    .stagger.visible > *:nth-child(6)  { opacity:1; transform:none; transition-delay:0.35s; }
+    .stagger.visible > *:nth-child(7)  { opacity:1; transform:none; transition-delay:0.42s; }
+    .stagger.visible > *:nth-child(8)  { opacity:1; transform:none; transition-delay:0.49s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:1100px) {
+      .dish-grid { grid-template-columns:repeat(2,1fr); }
+      .dish-grid-4 { grid-template-columns:repeat(2,1fr); }
+      .coctels-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:760px) {
+      nav.main-nav { padding:14px 20px; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .section-nav { padding:16px 20px; top:68px; }
+      .menu-section { padding:60px 20px; }
+      #graella .graella-content { padding:32px 20px 60px; }
+      .graella-hero-text { left:20px; right:20px; bottom:28px; }
+      .graella-layout { grid-template-columns:1fr; }
+      .dish-grid { grid-template-columns:repeat(2,1fr); gap:14px; }
+      .dish-grid-2 { grid-template-columns:1fr; }
+      #coctels { padding:60px 20px; }
+      .coctels-grid { grid-template-columns:repeat(2,1fr); gap:14px; }
+      footer { flex-direction:column; gap:16px; text-align:center; padding:24px 20px; }
+      .footer-nav { display:none; }
+      .alg-legend { padding:32px 20px; }
+    }
+    @media (max-width:480px) {
+      .dish-grid { grid-template-columns:1fr; }
+      .coctels-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── ALLERGEN SVG SYMBOLS ── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- PEIX: fish -->
+  <symbol id="alg-peix" viewBox="0 0 24 24">
+    <path d="M20.5 12c-1.5-4-5-7-8.5-7C8 5 5 8 3.5 12 5 16 8 19 12 19c3.5 0 7-3 8.5-7z"/>
+    <circle cx="15.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>
+    <path d="M3 8l3 4-3 4"/>
+  </symbol>
+  <!-- GLUTEN: wheat -->
+  <symbol id="alg-gluten" viewBox="0 0 24 24">
+    <line x1="12" y1="3" x2="12" y2="21"/>
+    <path d="M12 9C10 8 8 10 10 12.5"/>
+    <path d="M12 9C14 8 16 10 14 12.5"/>
+    <path d="M12 14C10 13 8 15 10 17.5"/>
+    <path d="M12 14C14 13 16 15 14 17.5"/>
+  </symbol>
+  <!-- LLET: milk drop -->
+  <symbol id="alg-llet" viewBox="0 0 24 24">
+    <path d="M12 3C8.5 8 7 12 7 15.5a5 5 0 0010 0C17 12 15.5 8 12 3z"/>
+    <path d="M9.5 16.5C9.5 14 12 13 12 13" stroke-opacity="0.5"/>
+  </symbol>
+  <!-- API: celery/leaf -->
+  <symbol id="alg-api" viewBox="0 0 24 24">
+    <path d="M12 21V9"/>
+    <path d="M12 9C9 9 5 12 7 18c2.5-3.5 4.5-5.5 5-9z"/>
+    <path d="M12 9C15 9 19 12 17 18c-2.5-3.5-4.5-5.5-5-9z"/>
+  </symbol>
+  <!-- FRUITS SECS: acorn/nut -->
+  <symbol id="alg-fruits-secs" viewBox="0 0 24 24">
+    <path d="M8 11c0-3 2-5 4-5s4 2 4 5c0 4-2 8-4 8s-4-4-4-8z"/>
+    <path d="M7 11h10"/>
+    <path d="M9 9h6"/>
+    <line x1="12" y1="4" x2="12" y2="7"/>
+    <path d="M10 5c0-1.5 4-1.5 4 0"/>
+  </symbol>
+  <!-- SOJA: soy bean -->
+  <symbol id="alg-soja" viewBox="0 0 24 24">
+    <path d="M8 7C5 9 5 15 8 17c2 1.5 5.5 1 7-1"/>
+    <path d="M16 7C19 9 19 15 16 17c-2 1.5-5.5 1-7-1"/>
+    <path d="M12 4C10 6 10 18 12 20"/>
+    <path d="M12 4C14 6 14 18 12 20"/>
+  </symbol>
+  <!-- SESAM: three seeds -->
+  <symbol id="alg-sesam" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="7" rx="2.5" ry="4"/>
+    <ellipse cx="7.5" cy="15.5" rx="2.5" ry="4" transform="rotate(-25 7.5 15.5)"/>
+    <ellipse cx="16.5" cy="15.5" rx="2.5" ry="4" transform="rotate(25 16.5 15.5)"/>
+  </symbol>
+  <!-- CACAHUETS: peanut -->
+  <symbol id="alg-cacahuets" viewBox="0 0 24 24">
+    <ellipse cx="9" cy="12" rx="5" ry="6.5"/>
+    <ellipse cx="16" cy="12" rx="4" ry="5.5"/>
+    <line x1="12.5" y1="9.5" x2="12.5" y2="14.5"/>
+  </symbol>
+  <!-- MARISC: shrimp -->
+  <symbol id="alg-marisc" viewBox="0 0 24 24">
+    <path d="M7 21C7 21 8 15 13 11C16 9 19 7 19 7C19 11 17 14 13 16C9.5 17.5 8 20 8 23"/>
+    <path d="M10.5 19.5L9 22.5"/>
+    <path d="M16 14L19.5 16"/>
+    <circle cx="18.5" cy="8" r="1.5"/>
+    <path d="M19 7L21 5"/>
+  </symbol>
+  <!-- OUS: egg -->
+  <symbol id="alg-ous" viewBox="0 0 24 24">
+    <path d="M12 3C7.5 3 5 8.5 5 13c0 4 3 8 7 8s7-4 7-8c0-4.5-2.5-10-7-10z"/>
+  </symbol>
+  <!-- MOL·LUSCS: shell/clam -->
+  <symbol id="alg-molluscs" viewBox="0 0 24 24">
+    <path d="M5 18C5 12 8.5 7 12 7s7 5 7 11H5z"/>
+    <line x1="5" y1="18" x2="19" y2="18"/>
+    <path d="M12 7v11"/>
+    <path d="M8 9.5L12 18"/>
+    <path d="M16 9.5L12 18"/>
+  </symbol>
+  <!-- SULFITS: wine glass -->
+  <symbol id="alg-sulfits" viewBox="0 0 24 24">
+    <path d="M7 4h10L14 14h-4L7 4z"/>
+    <line x1="12" y1="14" x2="12" y2="20"/>
+    <line x1="8.5" y1="20" x2="15.5" y2="20"/>
+    <path d="M8 10C8 13.5 16 13.5 16 10" fill="none"/>
+  </symbol>
+  <!-- MOSTASSA: mustard jar -->
+  <symbol id="alg-mostassa" viewBox="0 0 24 24">
+    <rect x="8" y="9" width="8" height="12" rx="3"/>
+    <rect x="9.5" y="4" width="5" height="6" rx="1.5"/>
+    <line x1="10" y1="7" x2="14" y2="7"/>
+  </symbol>
+  <!-- TRAMUSSOS: lupin/flower -->
+  <symbol id="alg-tramussos" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="2.5"/>
+    <ellipse cx="12" cy="5.5" rx="2" ry="3"/>
+    <ellipse cx="12" cy="18.5" rx="2" ry="3"/>
+    <ellipse cx="5.5" cy="12" rx="3" ry="2"/>
+    <ellipse cx="18.5" cy="12" rx="3" ry="2"/>
+    <ellipse cx="7.5" cy="7.5" rx="2" ry="3" transform="rotate(-45 7.5 7.5)"/>
+    <ellipse cx="16.5" cy="16.5" rx="2" ry="3" transform="rotate(-45 16.5 16.5)"/>
+    <ellipse cx="16.5" cy="7.5" rx="2" ry="3" transform="rotate(45 16.5 7.5)"/>
+    <ellipse cx="7.5" cy="16.5" rx="2" ry="3" transform="rotate(45 7.5 16.5)"/>
+  </symbol>
+</svg>
+
+<!-- Allergen macro helper — rendered inline for each dish -->
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <a href="web-la-singular.html"><img src="assets/logo3.png" alt="La Singular" class="nav-logo"></a>
+    <ul class="nav-links">
+      <li><a href="web-la-singular.html" class="nav-back">Inici</a></li>
+      <li><a href="carta-menjar.html" class="nav-active">La Carta</a></li>
+      <li><a href="carta-vins.html">Carta de Vins</a></li>
+      <li><a href="web-la-singular.html#contacte" class="nav-reserva">Reserva</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+      <div class="hero-rule"></div>
+      <h1 class="hero-title">La Carta</h1>
+      <p class="hero-subtitle">Cuina de barra &nbsp;·&nbsp; Producte de proximitat</p>
+    </div>
+  </section>
+
+  <!-- SECTION NAV -->
+  <nav class="section-nav" aria-label="Seccions">
+    <a href="#per-picar"  class="sec-tab">Per Picar</a>
+    <a href="#les-tapes"  class="sec-tab">Les Tapes</a>
+    <a href="#amanides"   class="sec-tab">Amanides</a>
+    <a href="#els-dalla"  class="sec-tab">Els d'Allà</a>
+    <a href="#compartir"  class="sec-tab">Per Compartir</a>
+    <a href="#graella"    class="sec-tab">Foc, Foc, Foc</a>
+    <a href="#cassola"    class="sec-tab">La Cassola</a>
+    <a href="#postres"    class="sec-tab">Postres</a>
+    <a href="#coctels"    class="sec-tab">Còctels</a>
+  </nav>
+
+  <!-- PER PICAR -->
+  <section class="menu-section" id="per-picar">
+    <div class="section-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">Per començar</span>
+        <h2 class="cat-title">Per <em>Picar</em></h2>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="dish-grid stagger">
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Selecció d'olives</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">5,90€</span>
+            <div class="allergens"><!-- cap al·lèrgen --></div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Gilda.png" alt="Gilda" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Gilda</span>
+            <span class="dish-desc">Anchoa del Cantàbric i piparres</span>
+            <span class="dish-price">3,25€ / unitat</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Patates xips Piqué.png" alt="Patates xips" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Patates xips Piqué</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">2,25€</span>
+            <div class="allergens"><!-- cap al·lèrgen --></div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Amétlles "Les Garrigues"</span>
+            <span class="dish-desc">Fregides en AOVE</span>
+            <span class="dish-price">4,45€</span>
+            <div class="allergens">
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Musclos en escabetx</span>
+            <span class="dish-desc">8 – 12 unitats</span>
+            <span class="dish-price">7,20€</span>
+            <div class="allergens">
+              <span class="alg" title="Marisc"><svg><use href="#alg-marisc"/></svg><span class="alg-label">Marisc</span></span>
+              <span class="alg" title="Mol·luscs"><svg><use href="#alg-molluscs"/></svg><span class="alg-label">Mol·luscs</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Escopinyes</span>
+            <span class="dish-desc">35 – 40 unitats</span>
+            <span class="dish-price">10,40€</span>
+            <div class="allergens">
+              <span class="alg" title="Marisc"><svg><use href="#alg-marisc"/></svg><span class="alg-label">Marisc</span></span>
+              <span class="alg" title="Mol·luscs"><svg><use href="#alg-molluscs"/></svg><span class="alg-label">Mol·luscs</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LES TAPES -->
+  <section class="menu-section" id="les-tapes">
+    <div class="section-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">Cuina de barra</span>
+        <h2 class="cat-title">Les <em>Tapes</em></h2>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="dish-grid stagger">
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Bunyols de bacallà</span>
+            <span class="dish-desc">8 unitats</span>
+            <span class="dish-price">13,40€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Anchoves de primavera del Cantabric.png" alt="Anchoves" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Anchoves 00 de primavera del Cantàbric</span>
+            <span class="dish-desc">4 unitats</span>
+            <span class="dish-price">12,40€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/La Rusa al caliu de les brases.png" alt="La Rusa" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">La Rusa al caliu de les brases</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">11,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Donetes de mar.png" alt="Donetes de mar" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Donetes de mar</span>
+            <span class="dish-desc">Calamar en romana</span>
+            <span class="dish-price">15,20€</span>
+            <div class="allergens">
+              <span class="alg" title="Marisc"><svg><use href="#alg-marisc"/></svg><span class="alg-label">Marisc</span></span>
+              <span class="alg" title="Mol·luscs"><svg><use href="#alg-molluscs"/></svg><span class="alg-label">Mol·luscs</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Bravas la singular.png" alt="Braves" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Braves La Singular</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">9,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Croquetes santacroc.png" alt="Croquetes" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Croquetes SåntåCroc</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">13,20€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Orella de porc cruixent.png" alt="Orella de porc" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Orella de porc cruixent</span>
+            <span class="dish-desc">12 hores de cocció</span>
+            <span class="dish-price">14,20€</span>
+            <div class="allergens"><!-- cap al·lèrgen --></div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/La Bomba.png" alt="La Bomba" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">La Bomba</span>
+            <span class="dish-desc">2 unitats</span>
+            <span class="dish-price">10,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AMANIDES -->
+  <section class="menu-section" id="amanides">
+    <div class="section-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">Frescor i temporada</span>
+        <h2 class="cat-title"><em>Amanides</em></h2>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="dish-grid dish-grid-2 stagger">
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Verdures brasejades de temporada.png" alt="Verdures brasejades" class="dish-img" style="object-fit:contain; object-position:center; background:var(--cream);"></div>
+          <div class="dish-info">
+            <span class="dish-name">Verdures brasejades de temporada</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">16,90€</span>
+            <div class="allergens"><!-- cap al·lèrgen --></div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Porro confitat i brasejat.png" alt="Porro confitat" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Porro confitat i brasejat</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">14,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ELS D'ALLÀ -->
+  <section class="menu-section" id="els-dalla">
+    <div class="section-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">Plats de mar i terra</span>
+        <h2 class="cat-title">Els <em>d'Allà</em></h2>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="dish-grid dish-grid-4 stagger">
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Les Pitiüses.png" alt="Les Pitiüses" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Les Pitiüses</span>
+            <span class="dish-desc">Refregit amb gamba</span>
+            <span class="dish-price">17,90€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Marisc"><svg><use href="#alg-marisc"/></svg><span class="alg-label">Marisc</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Truita Vaga amb versió Xató</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">17,90€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Fish and Chips</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">17,60€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Ceviche de corball.png" alt="Ceviche" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Ceviche de corball</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">19,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Marisc"><svg><use href="#alg-marisc"/></svg><span class="alg-label">Marisc</span></span>
+              <span class="alg" title="Mostassa"><svg><use href="#alg-mostassa"/></svg><span class="alg-label">Mostassa</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SUGGERIMENTS PER COMPARTIR -->
+  <section class="menu-section" id="compartir">
+    <div class="section-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">Per compartir</span>
+        <h2 class="cat-title"><em>Suggeriments</em></h2>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="dish-grid dish-grid-4 stagger">
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Tartar de llom baix madurat.png" alt="Tartar" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Tartar de llom baix madurat</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">23,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Mostassa"><svg><use href="#alg-mostassa"/></svg><span class="alg-label">Mostassa</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/El Caneló XXL.png" alt="El Caneló XXL" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">El Caneló XXL</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">16,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Capipota tradicional.png" alt="Capipota" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Capipota tradicional</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">18,20€</span>
+            <div class="allergens">
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Murgoles a la crema.png" alt="Múrgoles" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Múrgoles a la crema</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">24,50€</span>
+            <div class="allergens">
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOC, FOC, FOC — GRAELLA -->
+  <section id="graella">
+    <div class="graella-content" style="padding-top:72px;">
+      <div class="cat-header reveal" style="margin-bottom:40px;">
+        <span class="cat-eyebrow" style="color:var(--gold);">La nostra especialitat</span>
+        <h2 class="cat-title" style="color:rgba(255,255,255,0.92);"><em>Foc, Foc, Foc</em></h2>
+        <p class="cat-desc" style="color:rgba(255,255,255,0.4);margin-top:8px;">Peces seleccionades. Brases de llenya. Temps i dedicació.</p>
+        <div class="cat-rule" style="background:var(--gold);"></div>
+      </div>
+      <div class="graella-layout">
+        <div class="graella-photo reveal-left">
+          <img src="assets/carta/Xuleto de porc ral davinyo.png" alt="Xuletó de porc Ral d'Avinyó">
+        </div>
+        <div class="graella-list-wrap">
+          <div class="graella-list stagger">
+            <div class="graella-item">
+              <div class="graella-item-left">
+                <span class="graella-item-name">Xuletó de vaca vella Txogitxu <span class="graella-badge">Premium</span></span>
+                <span class="graella-item-desc">Madurada, intensitat màxima</span>
+              </div>
+              <div class="graella-prices">
+                <span class="graella-price-main">79,00€ / kg</span>
+                <span class="graella-price-half">41,70€ / 500g</span>
+              </div>
+            </div>
+            <div class="graella-item">
+              <div class="graella-item-left">
+                <span class="graella-item-name">Xuletó D.O. Menorca Angus / Roja</span>
+              </div>
+              <div class="graella-prices">
+                <span class="graella-price-main">77,00€ / kg</span>
+                <span class="graella-price-half">40,70€ / 500g</span>
+              </div>
+            </div>
+            <div class="graella-item">
+              <div class="graella-item-left">
+                <span class="graella-item-name">Xuletó de Frisona, dels Torras</span>
+              </div>
+              <div class="graella-prices">
+                <span class="graella-price-main">75,00€ / kg</span>
+                <span class="graella-price-half">40,00€ / 500g</span>
+              </div>
+            </div>
+            <div class="graella-item">
+              <div class="graella-item-left">
+                <span class="graella-item-name">Xuletó de porc Ral d'Avinyó</span>
+              </div>
+              <div class="graella-prices">
+                <span class="graella-price-main">26,90€ / 500g</span>
+              </div>
+            </div>
+            <div class="graella-item">
+              <div class="graella-item-left">
+                <span class="graella-item-name">Xuletó Selecció Extra <span class="graella-badge">Exclusiu</span></span>
+                <span class="graella-item-desc">Pregunta al teu cambrer pel tall del dia</span>
+              </div>
+              <div class="graella-prices">
+                <span class="graella-price-main">92,00€ / kg</span>
+                <span class="graella-price-half">48,70€ / 500g</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA CASSOLA -->
+  <section class="menu-section" id="cassola">
+    <div class="section-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">Arrossos i fideuades · Mínim 2 persones</span>
+        <h2 class="cat-title">La <em>Cassola</em></h2>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="dish-grid dish-grid-2 stagger">
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Fideuada La Singular</span>
+            <span class="dish-desc">Elaborada al moment</span>
+            <span class="dish-price">22,40€ / persona</span>
+            <div class="allergens">
+              <span class="alg" title="Peix"><svg><use href="#alg-peix"/></svg><span class="alg-label">Peix</span></span>
+              <span class="alg" title="Marisc"><svg><use href="#alg-marisc"/></svg><span class="alg-label">Marisc</span></span>
+              <span class="alg" title="Mol·luscs"><svg><use href="#alg-molluscs"/></svg><span class="alg-label">Mol·luscs</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Arros sec de gamba vermella.png" alt="Arròs sec" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Arròs sec de gamba vermella</span>
+            <span class="dish-desc">Elaborat al moment</span>
+            <span class="dish-price">23,90€ / persona</span>
+            <div class="allergens">
+              <span class="alg" title="Marisc"><svg><use href="#alg-marisc"/></svg><span class="alg-label">Marisc</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LES POSTRES -->
+  <section class="menu-section" id="postres">
+    <div class="section-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">Per tancar</span>
+        <h2 class="cat-title">Les Nostres <em>Postres</em></h2>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="dish-grid stagger">
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Torrija de brioche.png" alt="Torrija" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Torrija de brioche</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">7,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Pastís de formatge cremós.png" alt="Pastís de formatge" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Pastís de formatge cremós</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">7,70€</span>
+            <div class="allergens">
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Textures de xocolata.png" alt="Textures de xocolata" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Textures de xocolata</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">7,90€</span>
+            <div class="allergens">
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><img src="assets/carta/Pie de cítrics.png" alt="Pie de cítrics" class="dish-img"></div>
+          <div class="dish-info">
+            <span class="dish-name">Pie de cítrics</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">8,20€</span>
+            <div class="allergens">
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+              <span class="alg" title="Gluten"><svg><use href="#alg-gluten"/></svg><span class="alg-label">Gluten</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Trufes de xocolata</span>
+            <span class="dish-desc"></span>
+            <span class="dish-price">7,20€</span>
+            <div class="allergens">
+              <span class="alg" title="Fruits secs"><svg><use href="#alg-fruits-secs"/></svg><span class="alg-label">Fruits secs</span></span>
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-photo-wrap"><div class="dish-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="dish-info">
+            <span class="dish-name">Formatges catalans</span>
+            <span class="dish-desc">Selecció de 5 varietats</span>
+            <span class="dish-price">15,40€</span>
+            <div class="allergens">
+              <span class="alg" title="Llet"><svg><use href="#alg-llet"/></svg><span class="alg-label">Llet</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="menu-note reveal">Els preus inclouen IVA. Carta subjecta a canvis de temporada. Al·lèrgies i intoleràncies, si us plau comuniqueu-les al cambrer. La presència d'al·lèrgens indicats pot variar; consulta el nostre equip per a informació actualitzada.</p>
+    </div>
+  </section>
+
+  <!-- ELS CÒCTELS -->
+  <section id="coctels">
+    <div class="coctels-inner">
+      <div class="cat-header reveal">
+        <span class="cat-eyebrow">De barra</span>
+        <h2 class="cat-title">Els Nostres <em>Còctels</em></h2>
+        <div class="cat-rule" style="background:var(--gold);"></div>
+      </div>
+      <div class="coctels-grid stagger">
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><div class="coctel-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="coctel-info">
+            <span class="coctel-name">El Vermutetxu</span>
+            <span class="coctel-price">7,40€</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><div class="coctel-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="coctel-info">
+            <span class="coctel-name">Whisky Sour</span>
+            <span class="coctel-price">8,40€</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><div class="coctel-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="coctel-info">
+            <span class="coctel-name">Pisco Sour</span>
+            <span class="coctel-price">8,40€</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+              <span class="alg" title="Ous"><svg><use href="#alg-ous"/></svg><span class="alg-label">Ous</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><img src="assets/carta/Moscow Mule.png" alt="Moscow Mule" class="coctel-img"></div>
+          <div class="coctel-info">
+            <span class="coctel-name">Moscow Mule</span>
+            <span class="coctel-price">8,70€</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><div class="coctel-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="coctel-info">
+            <span class="coctel-name">Espresso Martini</span>
+            <span class="coctel-price">9,40€</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><div class="coctel-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="coctel-info">
+            <span class="coctel-name">Negroni</span>
+            <span class="coctel-price">9,40€</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><div class="coctel-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="coctel-info">
+            <span class="coctel-name">Sangria de Cava</span>
+            <span class="coctel-price">25,90€ / ¾L</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coctel-card">
+          <div class="coctel-photo-wrap"><div class="coctel-no-photo"><img src="assets/logo3.png" alt=""></div></div>
+          <div class="coctel-info">
+            <span class="coctel-name">Còctel de la setmana</span>
+            <span class="coctel-price">8,40€</span>
+            <div class="coctel-allergens">
+              <span class="alg" title="Sulfits"><svg><use href="#alg-sulfits"/></svg><span class="alg-label">Sulfits</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LLEGENDA AL·LÈRGENS -->
+  <div class="alg-legend">
+    <span class="alg-legend-title">Llegenda d'al·lèrgens</span>
+    <div class="alg-legend-grid">
+      <div class="alg-legend-item"><svg><use href="#alg-peix"/></svg><span>Peix</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-gluten"/></svg><span>Gluten</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-llet"/></svg><span>Llet</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-api"/></svg><span>Api</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-fruits-secs"/></svg><span>Fruits secs</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-soja"/></svg><span>Soja</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-sesam"/></svg><span>Sèsam</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-cacahuets"/></svg><span>Cacahuets</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-marisc"/></svg><span>Marisc</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-ous"/></svg><span>Ous</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-molluscs"/></svg><span>Mol·luscs</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-sulfits"/></svg><span>Sulfits</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-mostassa"/></svg><span>Mostassa</span></div>
+      <div class="alg-legend-item"><svg><use href="#alg-tramussos"/></svg><span>Tramussos</span></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="assets/logo3.png" alt="La Singular" class="footer-logo">
+    <p class="footer-copy">© 2026 La Singular · Cuina de Barra · Vilanova i la Geltrú</p>
+    <nav class="footer-nav">
+      <a href="web-la-singular.html">Inici</a>
+      <a href="carta-vins.html">Carta de Vins</a>
+      <a href="web-la-singular.html#contacte">Contacte</a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', () => {
+      const nl = document.querySelector('.nav-links');
+      nl.style.display = nl.style.display === 'flex' ? 'none' : 'flex';
+    });
+    const revealEls = document.querySelectorAll('.reveal, .stagger, .reveal-left');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => obs.observe(el));
+
+    // Scroll-spy: highlight active section tab
+    (function() {
+      const tabs = document.querySelectorAll('.sec-tab');
+      const sections = Array.from(tabs).map(t => document.querySelector(t.getAttribute('href'))).filter(Boolean);
+      const OFFSET = 158; // main nav ~79px + section nav ~76px + buffer
+      function updateActive() {
+        let current = sections[0];
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= OFFSET) current = sec;
+        }
+        tabs.forEach(t => t.classList.toggle('sec-active', t.getAttribute('href') === '#' + current.id));
+      }
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    })();
+  </script>
+</body>
+</html>
